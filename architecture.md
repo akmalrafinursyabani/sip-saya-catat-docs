@@ -319,4 +319,4 @@ Because each platform has its own repository, every CI/CD workflow stays short, 
 - [x] `docs/api-contract.yaml` approved (Port `1411`, Notion-style error copy, LWW Sync)
 - [x] `docs/architecture.md` approved (this document)
 - [x] Initialize Git inside each subfolder (`docs/`, `api/`, `android/`, `web/`) and connect remotes
-- [ ] Create Sprint 1 issues (`US-03` through `US-08`, plus `US-14` CI setup) on the unified GitHub Projects Kanban board
+- [x] Create Sprint 1 issues (`US-03` through `US-08`, plus `US-14` CI setup) on the unified GitHub Projects Kanban board
