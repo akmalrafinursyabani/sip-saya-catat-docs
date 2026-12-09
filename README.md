@@ -6,13 +6,14 @@ Built using **Spec-Driven Development (SDD)**, **Agile (1-week sprints)**, and *
 
 ---
 
-## Specification Documents (Single Source of Truth)
+## Specification Documents (SDD Triad + OpenAPI Contract)
 
-| Document | Purpose |
-| :--- | :--- |
-| **[spec-mvp.md](./spec-mvp.md)** | Product vision, MoSCoW scope, Soft Green WCAG 2.1 AA palette, EN/ID UX copy, User Stories (US-01 to US-15), and 2-Week Sprint Plan |
-| **[api-contract.yaml](./api-contract.yaml)** | OpenAPI 3.0.3 REST contract (Port `1411`), Structured JSON Block schema (`h1–h3`, `body`, `bold`, `italic`, `underline`), JWT Auth, and Last-Write-Wins Sync |
-| **[architecture.md](./architecture.md)** | Android Clean Architecture + Room/StateFlow, Node.js 3-layer Express + Prisma, React.js + Tailwind CSS, A11y & i18n guardrails, and GitHub Actions CI/CD blueprint |
+| Document | Role | Purpose |
+| :--- | :--- | :--- |
+| **[requirements.md](./requirements.md)** | **WHAT** *(SSOT)* | Product vision, MoSCoW scope, Soft Green WCAG 2.1 AA palette, EN/ID UX copy, User Stories (US-01 to US-15), and Definition of Done |
+| **[designs.md](./designs.md)** | **HOW** *(Technical)* | System diagram, Android Clean Architecture (`id.arafindev.sipsayacatat`), Room DAO, Moshi + RoboPOJOGenerator, Express + Prisma, React + Tailwind, and CI/CD pipelines |
+| **[tasks.md](./tasks.md)** | **NEXT** *(Live Tracker)* | 2-Week Sprint schedule, granular task checklists linked to GitHub Issues, and Sprint Retrospectives |
+| **[api-contract.yaml](./api-contract.yaml)** | **CONTRACT** *(OpenAPI)* | OpenAPI 3.0.3 REST contract (Port `1411`), Structured JSON Block schema (`h1–h3`, `body`, `bold`, `italic`, `underline`), JWT Auth, and Last-Write-Wins Sync |
 
 ---
 
