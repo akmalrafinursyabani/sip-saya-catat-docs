@@ -48,10 +48,10 @@
   - [x] Latest / Oldest (`Terbaru` / `Terlama`) reactive sort filter chips
   - [x] Full-text title + body search with Soft Green highlighted matches & contextual ellipses (`… such as [fried] egg …`)
   - [x] 2-tab Bottom Navigation Bar (`Notes` + `Settings`) with EN/ID switcher & DataStore-persisted Theme (`System` / `Light` / `Dark`) + `@Preview`s & unit tests
-- [ ] **T1.4c — Editor Polish: compact paragraph spacing, reopen cursor fix & Google Docs-style Bullet (`- `) / Numbered (`1. `) auto-lists**
-  - [ ] Remove Compose `ParagraphStyle` double-break gap & fix cursor position when reopening saved notes
-  - [ ] Support `bullet_list` (`"- "` → indented `•`) and `numbered_list` (`"1. "` → indented `1. → 2. → 3.`) with Enter continuation/exit & Backspace exit
-  - [ ] Fit all 7 formatting toolbar buttons cleanly on `360dp` screens + unit tests
+- [ ] **T1.4c — [#13](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/13) Editor Polish: compact paragraph spacing, reopen cursor fix & Google Docs-style Bullet (`- `) / Numbered (`1. `) auto-lists** *(In Review — [PR #14](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/14))*
+  - [x] Remove Compose `ParagraphStyle` double-break gap & fix cursor position when reopening saved notes
+  - [x] Support `bullet_list` (`"- "` → indented `•`) and `numbered_list` (`"1. "` → indented `1. → 2. → 3.`) with Enter continuation/exit & Backspace exit
+  - [x] Fit all 7 formatting toolbar buttons cleanly on `360dp` screens + unit tests
 - [x] **T1.5 — [#5](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/5) `[US-14]` Android GitHub Actions CI workflow** *(Merged via [PR #7](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/7))*
   - [x] Add `.github/workflows/ci.yml` (JDK 25, Gradle cache, `ktlint`, `testDebugUnitTest`, `lintDebug`, `assembleDebug`, APK artifact) & `.editorconfig`
 

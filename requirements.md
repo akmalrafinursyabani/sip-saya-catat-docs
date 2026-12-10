@@ -42,7 +42,7 @@ Each platform lives in its own Git repository inside the local `sip-saya-catat/`
 ### Must Have — MVP (Sprints 1 & 2 / 2 Weeks)
 - **Local-First Android Notes (Guest Mode):** Full Note CRUD stored locally in Room with client-generated UUID v4 IDs and soft-delete tombstones (`deletedAt`).
 - **Rich-Text Editor Utilities:**
-  - **Block Types:** Heading 1 (`h1`), Heading 2 (`h2`), Heading 3 (`h3`), Body (`body`), Bullet List (`bullet_list` via `"- "` auto-format), and Numbered List (`numbered_list` via `"1. "` auto-format with Enter auto-continuation/exit).
+  - **Block Types:** Heading 1 (`h1`), Heading 2 (`h2`), Heading 3 (`h3`), Body (`body`), Bullet List (`bullet_list` via `"- "`), Numbered List (`numbered_list` via `"1. "`), and Alphabetical List (`alpha_list` via `"a. "`) with toolbar toggles and Enter continuation/exit.
   - **Inline Text Styles:** Bold (`bold`), Italic (`italic`), Underline (`underline`) — combinable (e.g., bold + italic + underline).
 - **Structured JSON Block Format:** Single canonical representation defined in `api-contract.yaml`, shared across Android, Node.js API, and React.js.
 - **Email + Password Authentication (JWT):** Register & Login endpoints in Node.js (`bcrypt` + `jsonwebtoken`), optional Login screen in Android to enable sync, and Login screen in React Web Dashboard.

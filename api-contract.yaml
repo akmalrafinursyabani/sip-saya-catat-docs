@@ -412,7 +412,7 @@ components:
       description: |
         MVP block types including headings, body paragraphs, and Google Docs-style bullet/numbered lists.
         Future sprints will extend this enum (e.g., `checklist` in Sprint 3) without breaking existing blocks.
-      enum: [h1, h2, h3, body, bullet_list, numbered_list]
+      enum: [h1, h2, h3, body, bullet_list, numbered_list, alpha_list]
       example: "body"
 
     InlineStyle:
