@@ -410,9 +410,9 @@ components:
     BlockType:
       type: string
       description: |
-        MVP block types.
+        MVP block types including headings, body paragraphs, and Google Docs-style bullet/numbered lists.
         Future sprints will extend this enum (e.g., `checklist` in Sprint 3) without breaking existing blocks.
-      enum: [h1, h2, h3, body]
+      enum: [h1, h2, h3, body, bullet_list, numbered_list]
       example: "body"
 
     InlineStyle:
@@ -643,7 +643,7 @@ components:
                     example: "blocks.0.type"
                   message:
                     type: string
-                    example: "This formatting style isn't supported yet — try Heading 1–3 or Body."
+                    example: "This formatting style isn't supported yet — try Heading 1–3, Body, or List."
 
   responses:
     ValidationError:

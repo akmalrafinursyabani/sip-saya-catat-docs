@@ -27,24 +27,33 @@
 **Sprint Goal:** *Android works completely offline in Guest Mode with full rich-text formatting (H1–H3, Body, Bold, Italic, Underline) persisted in Room, AND the Node.js API passes automated tests for JWT Auth, Notes CRUD, and LWW Sync — both protected by GitHub Actions CI.*
 
 ### Android (`sip-saya-catat-android`)
-- [ ] **T1.1 — [#1](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/1) `[US-03]` Package rename, Soft Green M3 A11y theme & EN/ID strings** *(Days 2–3)*
-  - [ ] Rename `namespace` and `applicationId` from `com.example.myapplication` → `id.arafindev.sipsayacatat`
-  - [ ] Implement Soft Green WCAG 2.1 AA Material 3 palette & scalable `sp` typography in `ui/theme/`
-  - [ ] Add `res/values/strings.xml` (EN) & `res/values-in/strings.xml` (ID) with warm Notion-style copy
-  - [ ] Clean up `.gitignore` (`desktop.ini`, `.idea/.name`)
-- [ ] **T1.2 — [#2](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/2) `[US-03]` Room DB, Moshi TypeConverter & reactive Note List screen** *(Days 2–3)*
-  - [ ] Add Room + KSP + Moshi (`moshi-kotlin`, `moshi-kotlin-codegen`) + Navigation Compose dependencies
-  - [ ] Implement `NoteEntity`, `BlocksTypeConverter` (Moshi), `NoteDao`, `AppDatabase`, `NoteRepositoryImpl`
-  - [ ] Implement reactive `NoteListViewModel` (`StateFlow<NoteListUiState>`) & `NoteListScreen` (search, empty/loading states, EN/ID switcher, `48dp` FAB)
-- [ ] **T1.3 — [#3](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/3) `[US-04/US-05]` Pure-Kotlin Rich-Text Block/Span engine & JUnit tests** *(Days 4–5)*
-  - [ ] Implement domain models (`Note`, `Block`, `BlockType`, `TextSpan`, `InlineStyle`)
-  - [ ] Implement `BlockSpanMapper` (`List<TextSpan> <-> AnnotatedString`) & `SpanStyleEditor` (split/toggle/merge spans)
-  - [ ] Write JVM JUnit tests covering headings (`h1–h3`, `body`), combined B/I/U styles, empty blocks, and Moshi JSON round-trips
-- [ ] **T1.4 — [#4](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/4) `[US-04/US-05]` Compose Note Editor & 48dp A11y formatting toolbar** *(Days 4–5)*
-  - [ ] Build `NoteEditorScreen` + `NoteEditorViewModel` (reactive state + debounced auto-save to Room)
-  - [ ] Build `FormattingToolbar` (`H1`, `H2`, `H3`, `Body`, `B`, `I`, `U`) with `48dp` touch targets, `contentDescription`, and active state semantics
-- [ ] **T1.5 — [#5](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/5) `[US-14]` Android GitHub Actions CI workflow** *(Day 5)*
-  - [ ] Add `.github/workflows/ci.yml` (JDK 17, Gradle cache, ktlint, `testDebugUnitTest`, `assembleDebug`, APK artifact)
+- [x] **T1.1 — [#1](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/1) `[US-03]` Package rename, Soft Green M3 A11y theme & EN/ID strings** *(Merged via [PR #6](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/6))*
+  - [x] Rename `namespace` and `applicationId` from `com.example.myapplication` → `id.arafindev.sipsayacatat`
+  - [x] Implement Soft Green WCAG 2.1 AA Material 3 palette & Plus Jakarta Sans scalable `sp` typography in `ui/theme/`
+  - [x] Add `res/values/strings.xml` (EN), `res/values-in/strings.xml` (ID) & `res/xml/locales_config.xml` with warm Notion-style copy
+  - [x] Clean up `.gitignore` (`desktop.ini`, `.idea/.name`) & pass `./gradlew testDebugUnitTest assembleDebug`
+- [x] **T1.2 — [#2](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/2) `[US-03]` Room DB, Moshi TypeConverter & reactive Note List screen** *(Merged via [PR #8](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/8))*
+  - [x] Add Room `2.8.5` + KSP `2.3.15` + Moshi `1.15.2` (`moshi-kotlin`, `moshi-kotlin-codegen`) + Navigation Compose + AppCompat dependencies
+  - [x] Implement KMP-ready `domain/` + `NoteEntity`, `BlocksTypeConverter` (Moshi), `NoteDao`, `AppDatabase`, `NoteRepositoryImpl`
+  - [x] Implement reactive `NoteListViewModel` (`StateFlow`) & `NoteListScreen` (search, empty/loading states, EN/ID switcher, `48dp` FAB, 4 Compose `@Preview`s) + unit tests
+- [x] **T1.3 — [#3](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/3) `[US-04/US-05]` Pure-Kotlin Rich-Text Block/Span engine & JUnit tests** *(Merged via [PR #9](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/9))*
+  - [x] Implement domain models (`Note`, `Block`, `BlockType`, `TextSpan`, `InlineStyle`)
+  - [x] Implement `BlockSpanMapper` (`List<TextSpan> <-> AnnotatedString`) & `SpanStyleEditor` (split/toggle/merge/diff spans)
+  - [x] Write JVM JUnit tests covering headings (`h1–h3`, `body`), combined B/I/U styles, empty blocks, and Moshi JSON round-trips
+- [x] **T1.4 — [#4](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/4) `[US-04/US-05]` Compose Note Editor & 48dp A11y formatting toolbar** *(Merged via [PR #10](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/10))*
+  - [x] Build `NoteEditorScreen`, `NoteEditorViewModel` (reactive state + 600ms debounced auto-save + flush on Back), `FriendlyStateBanner` & Navigation Compose wiring
+  - [x] Build sticky `FormattingToolbar` (`H1`, `H2`, `H3`, `Body`, `B`, `I`, `U`) with `48dp` touch targets, `imePadding`, `contentDescription`, active state semantics, Compose `@Preview`s & `NoteEditorViewModelTest`
+- [x] **T1.4b — [#11](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/11) `[US-03]` Note List UX Polish: locale dates, Latest/Oldest filter, highlighted search snippets & Bottom Nav Settings** *(Merged via [PR #12](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/12))*
+  - [x] Locale-aware dates (EN: `December, 12 2026` / ID: `12 Desember 2026`)
+  - [x] Latest / Oldest (`Terbaru` / `Terlama`) reactive sort filter chips
+  - [x] Full-text title + body search with Soft Green highlighted matches & contextual ellipses (`… such as [fried] egg …`)
+  - [x] 2-tab Bottom Navigation Bar (`Notes` + `Settings`) with EN/ID switcher & DataStore-persisted Theme (`System` / `Light` / `Dark`) + `@Preview`s & unit tests
+- [ ] **T1.4c — Editor Polish: compact paragraph spacing, reopen cursor fix & Google Docs-style Bullet (`- `) / Numbered (`1. `) auto-lists**
+  - [ ] Remove Compose `ParagraphStyle` double-break gap & fix cursor position when reopening saved notes
+  - [ ] Support `bullet_list` (`"- "` → indented `•`) and `numbered_list` (`"1. "` → indented `1. → 2. → 3.`) with Enter continuation/exit & Backspace exit
+  - [ ] Fit all 7 formatting toolbar buttons cleanly on `360dp` screens + unit tests
+- [x] **T1.5 — [#5](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/5) `[US-14]` Android GitHub Actions CI workflow** *(Merged via [PR #7](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/7))*
+  - [x] Add `.github/workflows/ci.yml` (JDK 25, Gradle cache, `ktlint`, `testDebugUnitTest`, `lintDebug`, `assembleDebug`, APK artifact) & `.editorconfig`
 
 ### Backend API (`sip-saya-catat-api`)
 - [ ] **T1.6 — [#1](https://github.com/akmalrafinursyabani/sip-saya-catat-api/issues/1) `[US-06]` Express (Port 1411), Prisma SQLite & Email/Password JWT Auth** *(Day 6)*

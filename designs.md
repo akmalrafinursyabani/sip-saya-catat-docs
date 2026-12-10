@@ -78,7 +78,7 @@ Shared across Room (`blocksJson`), Moshi DTOs, Node.js Zod/Prisma, and React:
 }
 ```
 
-- **MVP `BlockType`:** `"h1" | "h2" | "h3" | "body"` *(extensible to `"checklist"` in Sprint 3)*
+- **MVP `BlockType`:** `"h1" | "h2" | "h3" | "body" | "bullet_list" | "numbered_list"` *(extensible to `"checklist"` in Sprint 3)*
 - **MVP `InlineStyle`:** `"bold" | "italic" | "underline"` *(combinable, unique array)*
 - **Empty block invariant:** An empty block always contains `[{ "text": "", "styles": [] }]`.
 
