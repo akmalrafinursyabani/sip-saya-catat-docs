@@ -78,8 +78,8 @@
 
 **Sprint Goal:** *Android guest users can sign in with email to auto-upload and sync notes seamlessly with the React.js Web Dashboard, with automated APK release delivery and portfolio case study documentation.*
 
-- [ ] **T2.1 — [android#15](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/15) `[US-09]` Android Retrofit + OkHttp JWT AuthInterceptor + Moshi DTOs (RoboPOJOGenerator) & Optional "Sign in to Sync" screen** *(Days 8–9)*
-- [ ] **T2.2 — [android#16](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/16) `[US-10]` Android First-Login Auto-Upload & Two-Way LWW Sync Engine + Local/Cloud Notion-style banners + unit tests** *(Days 8–9)*
+- [x] **T2.1 — [android#15](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/15) `[US-09]` Android Retrofit + OkHttp JWT AuthInterceptor + Moshi DTOs & Optional "Sign in to Sync" screen** *(Merged via [PR #18](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/18))*
+- [x] **T2.2 — [android#16](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/16) `[US-10]` Android First-Login Auto-Upload, Two-Way LWW Sync Engine, Safe Sign-Out Guard & Local/Cloud Banners** *(Merged via [PR #19](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/19))*
 - [ ] **T2.3 — [web#1](https://github.com/akmalrafinursyabani/sip-saya-catat-web/issues/1) `[US-11/US-12]` React.js (Vite + Tailwind Soft Green A11y) Email Auth, reactive Sidebar Note List, EN/ID toggle & Web CI** *(Days 10–11)*
 - [ ] **T2.4 — [web#2](https://github.com/akmalrafinursyabani/sip-saya-catat-web/issues/2) `[US-13]` React.js Rich-Text Block Editor (`blockHelpers.js`, `44px` A11y toolbar) & E2E Android ↔ Web round-trip sync verification** *(Day 12)*
 - [ ] **T2.5 — [android#17](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/17) `[US-15]` Android Delete Confirmation Dialog, Compose UI regression tests & GitHub Actions `release.yml` (`v0.1.0-mvp` → downloadable APK)** *(Day 13)*

@@ -1,6 +1,6 @@
 # Technical Design Specification — Sip Saya Catat (MVP)
 
-> **Status:** Approved v1.1 (SDD — Technical Blueprint)
+> **Status:** Approved v1.2 (SDD — Technical Blueprint)
 > **Companion Docs:** [requirements.md](./requirements.md) | [tasks.md](./tasks.md) | [api-contract.yaml](./api-contract.yaml)
 > **Android Package:** `id.arafindev.sipsayacatat`
 > **Dev API Port:** `1411` (`http://localhost:1411/api/v1` | Android Emulator: `http://10.0.2.2:1411/api/v1`)
@@ -94,11 +94,11 @@ Shared across Room (`blocksJson`), Moshi DTOs, Node.js Zod/Prisma, and React:
 | :--- | :--- | :--- |
 | **Local DB** | Room (`room-runtime`, `room-ktx`, `room-compiler` via KSP) | Offline-first storage for Guest & Synced notes |
 | **JSON Serialization** | **Moshi** (`moshi`, `moshi-kotlin`, `moshi-kotlin-codegen` via KSP) | Supports Android Studio **RoboPOJOGenerator** DTOs (`@Json`) + Room `blocksJson` `TypeConverter` |
-| **Networking** | Retrofit 2 + OkHttp 4 + `converter-moshi` | Added in Sprint 2 for Auth & Sync |
-| **Navigation** | Navigation Compose (`navigation-compose`) | Note List ↔ Note Editor ↔ Sign In to Sync |
-| **Session Storage** | Jetpack DataStore (`datastore-preferences`) | Stores JWT token, user email, `lastSyncedAt` |
-| **DI** | Hilt (KSP) *or* Koin *(fallback if Hilt lags behind AGP 9.5)* | Cleanly injects ViewModels, DAOs, Moshi, and Repositories |
-| **Testing** | JUnit 4, `kotlinx-coroutines-test`, MockK, Turbine, Compose UI Test | Fast JVM unit tests in CI |
+| **Networking** | Retrofit `2.11.0` + OkHttp `4.12.0` + `converter-moshi` + `logging-interceptor` | `MoshiConverterFactory.create(moshi).withNullSerialization()`, debug-only `Level.HEADERS` logging (`Authorization` redacted) |
+| **Navigation** | Navigation Compose (`navigation-compose`) | Bottom Nav (`Notes`, `Settings`) + `NoteEditorScreen` + `SignInScreen` |
+| **Session Storage** | Jetpack DataStore (`datastore-preferences`) | `AuthSessionStorage` (JWT, user profile, `lastSyncedAt` + non-blocking in-memory token cache for OkHttp) & `AppPreferences` (`ThemeMode`) |
+| **DI** | Manual lazy DI (`MainActivity` + `ViewModelProvider.Factory`) | Lightweight, zero-overhead wiring fully compatible with AGP `9.5.3` + Kotlin `2.2.10` |
+| **Testing** | JUnit 4, `kotlinx-coroutines-test`, OkHttp `MockWebServer`, Compose UI Test | Fast JVM unit tests in CI |
 
 ### Clean Architecture / MVVM Package Structure
 ```text
@@ -106,47 +106,69 @@ app/src/main/java/id/arafindev/sipsayacatat/
 ├── data/
 │   ├── local/
 │   │   ├── AppDatabase.kt
-│   │   ├── NoteDao.kt
-│   │   ├── NoteEntity.kt           # Room table (id, title, blocksJson, timestamps, syncStatus)
+│   │   ├── AppPreferences.kt       # DataStore (ThemeMode)
+│   │   ├── AuthSessionStorage.kt   # DataStore (JWT, user, lastSyncedAt) + AtomicReference token cache
+│   │   ├── BlockJsonModels.kt      # Moshi BlockJson / TextSpanJson (@JsonClass + @param:Json)
 │   │   ├── BlocksTypeConverter.kt  # Moshi TypeConverter: List<Block> <-> String
-│   │   └── SessionPreferences.kt   # DataStore (jwtToken, userEmail, lastSyncedAt)
+│   │   ├── MoshiProvider.kt        # Shared Moshi singleton
+│   │   ├── NoteDao.kt
+│   │   └── NoteEntity.kt           # Room table (id, title, blocksJson, timestamps, syncStatus)
 │   ├── remote/
-│   │   ├── ApiService.kt           # Retrofit interface matching api-contract.yaml
+│   │   ├── ApiErrorMapper.kt       # Maps HTTP/IO exceptions & SDD ErrorResponse -> ApiFailure
+│   │   ├── AppLogger.kt            # Debug-only Logcat logger (SipSayaCatat.*) + NoOp for JVM tests
 │   │   ├── AuthInterceptor.kt      # Attaches Authorization: Bearer <token>
-│   │   └── dto/                    # Moshi DTOs (generated via RoboPOJOGenerator + @Json)
+│   │   ├── NetworkClientFactory.kt # OkHttp + Retrofit (withNullSerialization, BuildConfig.API_BASE_URL)
+│   │   ├── SipSayaCatatApi.kt      # Retrofit interface matching api-contract.yaml
+│   │   └── dto/                    # AuthDtos.kt, NoteSyncDtos.kt, ErrorDtos.kt
 │   └── repository/
-│       ├── NoteRepositoryImpl.kt   # Local-first CRUD (writes Room immediately)
-│       ├── AuthRepositoryImpl.kt   # Register / Login / Logout
-│       └── SyncRepositoryImpl.kt   # First-login auto-upload + LWW sync
+│       ├── NoteRepositoryImpl.kt   # Local-first CRUD (millisecond UTC timestamps + sync callback)
+│       ├── AuthRepositoryImpl.kt   # Register / Login / Me / Sign Out (clears SYNCED cache)
+│       └── NoteSyncRepositoryImpl.kt # Mutex-guarded first-login upload + LWW delta sync
 ├── domain/
 │   ├── model/
+│   │   ├── ApiFailure.kt           # Semantic ApiErrorKind, RecoveryActionType, AppResult
+│   │   ├── AuthSession.kt          # AuthUser, AuthSession
 │   │   ├── Note.kt                 # Domain Note, Block, BlockType, TextSpan, InlineStyle
+│   │   ├── NoteSortOrder.kt        # LATEST / OLDEST
 │   │   ├── SyncStatus.kt           # LOCAL_ONLY, PENDING_SYNC, SYNCED
-│   │   └── UiMessage.kt            # Localized Notion-style user messages & clickable actions
+│   │   ├── SyncSummary.kt          # Sync cycle counts + serverTime cursor
+│   │   └── ThemeMode.kt            # SYSTEM / LIGHT / DARK
 │   ├── richtext/
-│   │   ├── BlockSpanMapper.kt      # Pure Kotlin: List<TextSpan> <-> AnnotatedString
-│   │   └── SpanStyleEditor.kt      # Pure Kotlin: toggle Bold/Italic/Underline on range & merge spans
+│   │   ├── DocumentEditor.kt       # Pure Kotlin unified single-field document & list engine
+│   │   └── SpanStyleEditor.kt      # Pure Kotlin: toggle Bold/Italic/Underline & merge spans
+│   ├── search/
+│   │   └── SearchHighlighter.kt    # Full-text match + contextual snippet ellipses
+│   ├── util/
+│   │   └── NoteDateFormatter.kt    # Locale-aware EN / ID date formatter
 │   └── repository/
 │       ├── NoteRepository.kt
 │       ├── AuthRepository.kt
-│       └── SyncRepository.kt
+│       └── NoteSyncRepository.kt
 ├── ui/
-│   ├── theme/                      # Soft Green Material 3 ColorScheme (WCAG AA), A11y Typography (sp)
+│   ├── theme/                      # Soft Green Material 3 ColorScheme (WCAG AA), Plus Jakarta Sans (sp)
 │   ├── notes/
-│   │   ├── NoteListScreen.kt       # Reactive StateFlow list, search, sync pill, EN/ID switch, FAB
+│   │   ├── NoteListScreen.kt       # Reactive list, Welcome greeting, search, sort, Sync action, FAB
 │   │   └── NoteListViewModel.kt    # Unidirectional Data Flow (StateFlow<NoteListUiState>)
 │   ├── editor/
-│   │   ├── NoteEditorScreen.kt     # Reactive block editor + 48dp A11y formatting toolbar
-│   │   ├── FormattingToolbar.kt    # H1–H3, Body + B, I, U toggle chips (A11y semantics)
-│   │   └── NoteEditorViewModel.kt  # StateFlow<NoteEditorUiState> + debounced auto-save
+│   │   ├── BlockSpanMapper.kt      # Compose AnnotatedString mapper
+│   │   ├── NoteEditorScreen.kt     # Unified single-field editor, Sync icon, 48dp formatting toolbar
+│   │   ├── FormattingToolbar.kt    # H1–H3, Body, •/1./a., B/I/U chips (A11y semantics)
+│   │   └── NoteEditorViewModel.kt  # StateFlow<NoteEditorUiState> + 600ms debounced auto-save
 │   ├── auth/
-│   │   ├── SyncLoginScreen.kt      # Optional "Sign in with email to sync" screen
-│   │   └── SyncLoginViewModel.kt
+│   │   ├── SignInScreen.kt         # Optional "Sign in to sync" / "Create account" screen
+│   │   └── AuthViewModel.kt        # Validation, auth state, always-confirm Sign Out guard
+│   ├── sync/
+│   │   └── SyncViewModel.kt        # Auto-sync on login/resume/edits + manual sync state
+│   ├── settings/
+│   │   └── SettingsScreen.kt       # Theme, EN/ID language, Account & Cloud Sync card + Sign Out dialog
 │   └── components/
-│       └── FriendlyStateBanner.kt  # Renders localized Notion-like errors with clickable action button
+│       ├── ApiErrorCopy.kt         # Maps ApiFailure -> jargon-free localized EN/ID copy
+│       └── FriendlyStateBanner.kt  # Renders Notion-like banners with 48dp clickable action
 └── MainActivity.kt
 
+app/src/debug/                      # Debug-only cleartext network_security_config.xml (local dev)
 app/src/main/res/
+├── drawable/                       # Adaptive 24dp eye toggle & sync vector drawables
 ├── values/strings.xml              # English (default) — zero hardcoded UI strings in Compose
 └── values-in/strings.xml           # Bahasa Indonesia localization
 ```
@@ -191,16 +213,30 @@ interface NoteDao {
     @Query("UPDATE notes SET deletedAt = :deletedAt, updatedAt = :deletedAt, syncStatus = :syncStatus WHERE id = :id")
     suspend fun softDeleteNote(id: String, deletedAt: String, syncStatus: SyncStatus)
 
-    // Fetch unsynced local notes (used on first login auto-upload and incremental syncs)
+    // Fetch unsynced local notes (incremental sync) and all notes (first-login initial upload)
     @Query("SELECT * FROM notes WHERE syncStatus IN ('LOCAL_ONLY', 'PENDING_SYNC')")
     suspend fun getPendingSyncNotes(): List<NoteEntity>
+
+    @Query("SELECT * FROM notes")
+    suspend fun getAllNotesIncludingDeleted(): List<NoteEntity>
+
+    @Query("SELECT * FROM notes WHERE id IN (:ids)")
+    suspend fun getNotesByIds(ids: List<String>): List<NoteEntity>
+
+    // Multi-account sign-out guard & privacy cleanup
+    @Query("SELECT COUNT(*) FROM notes WHERE syncStatus IN ('LOCAL_ONLY', 'PENDING_SYNC')")
+    suspend fun countUnsyncedNotes(): Int
+
+    @Query("DELETE FROM notes WHERE syncStatus = 'SYNCED'")
+    suspend fun deleteSyncedNotes()
 }
 ```
 
-### Moshi + RoboPOJOGenerator Design Guardrails
-- Use a single shared `Moshi` instance configured with `KotlinJsonAdapterFactory()` (and `@JsonClass(generateAdapter = true)` via KSP where generated) so release/R8 builds remain safe and fast.
-- DTOs in `data/remote/dto/` use `@Json(name = "...")` (matching RoboPOJOGenerator's Moshi output) and map cleanly to domain models in `domain/model/` so UI/Domain layers never depend on network DTOs.
-- Reuse the same `Moshi` instance inside `BlocksTypeConverter` to convert `List<Block>` ↔ `blocksJson` for Room.
+### Moshi, Networking & Timestamp Guardrails
+- Use a single shared `Moshi` instance (`MoshiProvider`) with `KotlinJsonAdapterFactory()` and `@JsonClass(generateAdapter = true)` + `@param:Json(name = "...")` DTOs, reused across Room `BlocksTypeConverter` and Retrofit.
+- **Null Serialization:** Retrofit MUST configure `MoshiConverterFactory.create(moshi).withNullSerialization()` so required nullable contract fields (`lastSyncedAt: null`, `deletedAt: null`) are sent explicitly to Zod.
+- **Millisecond UTC Precision:** `NoteRepositoryImpl` truncates timestamps via `Instant.now().truncatedTo(ChronoUnit.MILLIS)` and `NoteSyncRepositoryImpl` compares against the pushed snapshot timestamp (`local.updatedAt != pushedTimestamp`) so Node.js `Date.toISOString()` millisecond rounding never triggers false in-flight edit conflicts.
+- **Local Dev & Observability:** `BuildConfig.API_BASE_URL` defaults to `http://10.0.2.2:1411/api/v1/` and accepts a `local.properties` override (`http://127.0.0.1:1411/api/v1/` with `adb reverse tcp:1411 tcp:1411` for USB phone testing). Cleartext HTTP is enabled **only** in `src/debug/res/xml/network_security_config.xml`; Logcat diagnostics (`SipSayaCatat.Auth`, `SipSayaCatat.Network`, `SipSayaCatat.Sync`) emit only in `BuildConfig.DEBUG` with `Authorization` headers redacted.
 
 ### Rich-Text Engine (`domain/richtext/`)
 - **Material 3 Typography Mapping:** `h1` → `headlineLarge`, `h2` → `headlineMedium`, `h3` → `headlineSmall`, `body` → `bodyLarge` (all in scalable `sp`).
@@ -212,17 +248,18 @@ interface NoteDao {
 - **A11y:** Soft Green WCAG AA tokens in `ui/theme/Color.kt`, `48dp` minimum touch targets, `semantics { heading() }`, explicit `contentDescription` + toggle state on toolbar chips.
 - **i18n:** `values/strings.xml` (EN) + `values-in/strings.xml` (ID) with in-app toggle via `AppCompatDelegate.setApplicationLocales`. API `error.code` & `error.action.type` map to localized string resources.
 
-### Local-First & First-Login Sync Flow
+### Local-First, First-Login Sync & Safe Sign-Out Flow
 1. **Guest Mode:** Local edits save to Room with `syncStatus = LOCAL_ONLY`.
-2. **Sign In to Sync:** `POST /auth/login` or `/auth/register` → save JWT + email in DataStore.
-3. **Auto-Upload on First Login:** `SyncRepository` fetches `getPendingSyncNotes()` (`LOCAL_ONLY` + `PENDING_SYNC`) and calls `POST /api/v1/notes/sync` with `lastSyncedAt = null`.
-4. **Apply Server Response:** `upsertNotes(serverNotes)` marked `SYNCED` (including `deletedAt` tombstones) and store `serverTime` as `lastSyncedAt`.
+2. **Sign In to Sync:** `POST /auth/login` or `/auth/register` → save JWT + user profile in `AuthSessionStorage` (DataStore + in-memory cache).
+3. **Auto-Upload on First Login:** `NoteSyncRepositoryImpl` (serialized via `Mutex`) pushes `getAllNotesIncludingDeleted()` with `lastSyncedAt = null` on first login (and `getPendingSyncNotes()` on subsequent incremental syncs).
+4. **Apply Server Response:** Reconciles authoritative server notes (including `deletedAt` tombstones) into Room marked `SYNCED` while preserving genuinely newer in-flight local edits, then stores `serverTime` as `lastSyncedAt`.
+5. **Safe Sign Out (Multi-Account Privacy):** Always prompts for confirmation via an outlined danger button; if `countUnsyncedNotes() > 0`, offers **`Sync & sign out`**, **`Sign out anyway`**, or **`Cancel`**. Upon sign-out, deletes `SYNCED` cloud cache rows (`deleteSyncedNotes()`) and clears the JWT so switching accounts never exposes another user's synced notes.
 
 ---
 
 ## 4. Backend API Technical Design (`sip-saya-catat-api`)
 
-- **Runtime & Language:** Node.js 20+ (Plain JavaScript, ESM `"type": "module"`)
+- **Runtime & Language:** Node.js **22 LTS** (Plain JavaScript, ESM `"type": "module"`)
 - **Port:** **`1411`** (`PORT=1411` in `.env`)
 - **Core Packages:** `express`, `cors`, `dotenv`, `zod`, `bcrypt`, `jsonwebtoken`, `@prisma/client`, `prisma` (SQLite)
 - **Dev & Test Packages:** `vitest`, `supertest`, `eslint`
@@ -353,7 +390,7 @@ web/
 
 | Repository | Workflow File | Trigger | Automated Steps |
 | :--- | :--- | :--- | :--- |
-| **`sip-saya-catat-api`** | `.github/workflows/ci.yml` | PR & push to `main` | Setup Node 20 → `npm ci` → `npm run lint` → `npx prisma generate` → `npx prisma migrate deploy` (test SQLite) → `npm test` |
-| **`sip-saya-catat-android`** | `.github/workflows/ci.yml` | PR & push to default branch | Setup JDK 17 → Gradle cache → ktlint check → `./gradlew testDebugUnitTest` → `./gradlew assembleDebug` → upload debug APK artifact |
-| **`sip-saya-catat-android`** | `.github/workflows/release.yml` | Push tag `v*` (e.g., `v0.1.0-mvp`) | Setup JDK 17 → run unit tests → `./gradlew assembleDebug` *(or signed release APK)* → publish GitHub Release with APK |
-| **`sip-saya-catat-web`** | `.github/workflows/ci.yml` | PR & push to `main` | Setup Node 20 → `npm ci` → `npm run lint` → `npm run build` |
+| **`sip-saya-catat-api`** | `.github/workflows/ci.yml` | PR & push to `main` | Setup Node 22 → `npm ci` → `npm run lint` (ESLint 10) → `npx prisma generate` → `npm test` (Vitest + Supertest on auto-migrated `prisma/test.db`) |
+| **`sip-saya-catat-android`** | `.github/workflows/ci.yml` | PR & push to `master` | Setup JDK 25 → Gradle cache → ktlint 1.5.0 → `./gradlew testDebugUnitTest lintDebug assembleDebug` → upload debug APK & reports |
+| **`sip-saya-catat-android`** | `.github/workflows/release.yml` | Push tag `v*` (e.g., `v0.1.0-mvp`) | Setup JDK 25 → run unit tests → `./gradlew assembleDebug` *(or signed release APK)* → publish GitHub Release with APK |
+| **`sip-saya-catat-web`** | `.github/workflows/ci.yml` | PR & push to `main` | Setup Node 22 → `npm ci` → `npm run lint` → `npm test` → `npm run build` |

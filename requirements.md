@@ -1,6 +1,6 @@
 # Requirements Specification (SSOT) — Sip Saya Catat (MVP)
 
-> **Status:** Approved v1.2 (SDD — Single Source of Truth)
+> **Status:** Approved v1.3 (SDD — Single Source of Truth)
 > **Project Name:** Sip Saya Catat
 > **Target Role Focus:** Android Developer Portfolio & Case Study
 > **Methodology:** Agile (2 × 1-week sprints) + Spec-Driven Development (SDD) + CI/CD
@@ -52,7 +52,7 @@ Each platform lives in its own Git repository inside the local `sip-saya-catat/`
 - **CI/CD Pipelines (GitHub Actions):** PR checks (lint, unit tests, builds) per repo + tagged Android APK release artifact.
 
 ### Should / Could Have — Post-MVP Backlog (Sprint 3+)
-- **Sprint 3 (Evernote Depth):** Checklist blocks (`type: "checklist"`, `checked: boolean`), note pinning/tags/folders, background periodic sync (`WorkManager`), refresh tokens / password reset.
+- **Sprint 3 (Evernote Depth):** 7-day Gmail-style **Trash / Bin & Restore** (reusing existing `deletedAt` tombstones with zero schema migration), Checklist blocks (`type: "checklist"`, `checked: boolean`), note pinning/tags/folders, background periodic sync (`WorkManager`), refresh tokens / password reset.
 - **Sprint 4 (Trello + Android Widgets):** Kanban Board view (*To Do / In Progress / Done* linking notes as cards) and Android Home Screen Widget (**Jetpack Glance**).
 
 ### Won't Have in MVP (Explicit Non-Goals)
@@ -96,6 +96,9 @@ All user-facing messages follow a **Notion-like style** — warm, clear, profess
 | **Offline save (Android)** | "Saved on this device — we'll sync it once you're back online." | "Tersimpan di perangkat ini — akan disinkronkan saat kamu online lagi." | — |
 | **Sync success** | "All caught up! Your notes are synced across devices." | "Semua sudah rapi! Catatanmu tersinkronisasi di semua perangkat." | — |
 | **Session expired** | "Your session took a little break. Sign in again to keep your notes synced." | "Sesimu sedang istirahat sebentar. Masuk lagi ya biar catatan tetap sinkron." | **Sign in** / **Masuk** |
+| **Wrong email / password** | "Incorrect email or password. Please try again." | "Email atau password salah. Silahkan coba lagi." | *(None — compact danger banner)* |
+| **Slow / unreachable connection** | "It took a little too long to reach your cloud space. Give it a moment and tap Try again — your notes on this device are completely safe." | "Koneksi ke ruang cloud-mu terasa terlalu lama merespons. Tunggu sebentar lalu ketuk Coba lagi — catatan di perangkat ini tetap aman." | **Try again** / **Coba lagi** |
+| **Sign-in / Sign-out feedback** | Snackbar (`"Signed in as [email]!"` / `"You've signed out safely."`) + Home greeting (`"Welcome, [email]!"`) | Snackbar (`"Berhasil masuk sebagai [email]!"` / `"Kamu sudah berhasil keluar."`) + sapaan Home (`"Selamat datang, [email]!"`) | — |
 
 ---
 
@@ -125,9 +128,9 @@ All user-facing messages follow a **Notion-like style** — warm, clear, profess
 
 ### Epic 4: Android Cloud Sync & Optional Email Login
 - **US-09 (Android Optional Email Login):** As an Android guest user, I can optionally open "Sign in to Sync" to register or log in with my email and password.
-  - *AC:* JWT token is stored securely in DataStore; OkHttp `AuthInterceptor` attaches `Authorization: Bearer <token>`; user can sign out cleanly.
+  - *AC:* JWT token is stored in DataStore; OkHttp `AuthInterceptor` attaches `Authorization: Bearer <token>`; Sign Out always asks for confirmation (outlined danger button), warns if unsynced notes exist (`Sync & sign out` / `Sign out anyway` / `Cancel`), and clears `SYNCED` notes from Room so switching accounts never leaks cloud notes on a shared device.
 - **US-10 (First-Login Auto-Upload & Two-Way Sync):** As an Android user who just logged in, my existing local guest notes automatically upload to my account and sync with any cloud notes.
-  - *AC:* Local notes marked `LOCAL_ONLY` / `PENDING_SYNC` are pushed via `POST /api/v1/notes/sync`; newer cloud edits update Room; offline edits queue locally and sync when back online.
+  - *AC:* Local notes marked `LOCAL_ONLY` / `PENDING_SYNC` are pushed via `POST /api/v1/notes/sync` (using millisecond UTC timestamps); newer cloud edits and soft-delete tombstones update Room reactively; offline edits queue locally and sync when back online; users can trigger manual sync from Home, Editor, or Settings.
 
 ### Epic 5: Web Dashboard — React.js
 - **US-11 (Web Email Login):** As a web user, I can register or log in with my email and password to access my synced notes.
