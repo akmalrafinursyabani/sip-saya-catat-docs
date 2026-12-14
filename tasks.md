@@ -1,6 +1,7 @@
-# Tasks & Sprint Tracker — Sip Saya Catat (MVP)
+# Tasks & Sprint Tracker — Sip Saya Catat (MVP `v0.1.0-mvp`)
 
 > **Live Progress File (SDD — NEXT)**
+> **Status:** **MVP `v0.1.0-mvp` COMPLETE** (Sprint 0 + Sprint 1 + Sprint 2 shipped across all 4 repositories)
 > **Kanban Board:** [Sip Saya Catat GitHub Project](https://github.com/users/akmalrafinursyabani/projects/1)
 > **Companion Docs:** [requirements.md](./requirements.md) | [designs.md](./designs.md) | [api-contract.yaml](./api-contract.yaml)
 
@@ -28,62 +29,44 @@
 
 ### Android (`sip-saya-catat-android`)
 - [x] **T1.1 — [#1](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/1) `[US-03]` Package rename, Soft Green M3 A11y theme & EN/ID strings** *(Merged via [PR #6](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/6))*
-  - [x] Rename `namespace` and `applicationId` from `com.example.myapplication` → `id.arafindev.sipsayacatat`
-  - [x] Implement Soft Green WCAG 2.1 AA Material 3 palette & Plus Jakarta Sans scalable `sp` typography in `ui/theme/`
-  - [x] Add `res/values/strings.xml` (EN), `res/values-in/strings.xml` (ID) & `res/xml/locales_config.xml` with warm Notion-style copy
-  - [x] Clean up `.gitignore` (`desktop.ini`, `.idea/.name`) & pass `./gradlew testDebugUnitTest assembleDebug`
 - [x] **T1.2 — [#2](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/2) `[US-03]` Room DB, Moshi TypeConverter & reactive Note List screen** *(Merged via [PR #8](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/8))*
-  - [x] Add Room `2.8.5` + KSP `2.3.15` + Moshi `1.15.2` (`moshi-kotlin`, `moshi-kotlin-codegen`) + Navigation Compose + AppCompat dependencies
-  - [x] Implement KMP-ready `domain/` + `NoteEntity`, `BlocksTypeConverter` (Moshi), `NoteDao`, `AppDatabase`, `NoteRepositoryImpl`
-  - [x] Implement reactive `NoteListViewModel` (`StateFlow`) & `NoteListScreen` (search, empty/loading states, EN/ID switcher, `48dp` FAB, 4 Compose `@Preview`s) + unit tests
 - [x] **T1.3 — [#3](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/3) `[US-04/US-05]` Pure-Kotlin Rich-Text Block/Span engine & JUnit tests** *(Merged via [PR #9](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/9))*
-  - [x] Implement domain models (`Note`, `Block`, `BlockType`, `TextSpan`, `InlineStyle`)
-  - [x] Implement `BlockSpanMapper` (`List<TextSpan> <-> AnnotatedString`) & `SpanStyleEditor` (split/toggle/merge/diff spans)
-  - [x] Write JVM JUnit tests covering headings (`h1–h3`, `body`), combined B/I/U styles, empty blocks, and Moshi JSON round-trips
 - [x] **T1.4 — [#4](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/4) `[US-04/US-05]` Compose Note Editor & 48dp A11y formatting toolbar** *(Merged via [PR #10](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/10))*
-  - [x] Build `NoteEditorScreen`, `NoteEditorViewModel` (reactive state + 600ms debounced auto-save + flush on Back), `FriendlyStateBanner` & Navigation Compose wiring
-  - [x] Build sticky `FormattingToolbar` (`H1`, `H2`, `H3`, `Body`, `B`, `I`, `U`) with `48dp` touch targets, `imePadding`, `contentDescription`, active state semantics, Compose `@Preview`s & `NoteEditorViewModelTest`
 - [x] **T1.4b — [#11](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/11) `[US-03]` Note List UX Polish: locale dates, Latest/Oldest filter, highlighted search snippets & Bottom Nav Settings** *(Merged via [PR #12](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/12))*
-  - [x] Locale-aware dates (EN: `December, 12 2026` / ID: `12 Desember 2026`)
-  - [x] Latest / Oldest (`Terbaru` / `Terlama`) reactive sort filter chips
-  - [x] Full-text title + body search with Soft Green highlighted matches & contextual ellipses (`… such as [fried] egg …`)
-  - [x] 2-tab Bottom Navigation Bar (`Notes` + `Settings`) with EN/ID switcher & DataStore-persisted Theme (`System` / `Light` / `Dark`) + `@Preview`s & unit tests
 - [x] **T1.4c — [#13](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/13) Editor Polish: compact paragraph spacing, reopen cursor fix, Google Docs-style Lists (`•`, `1.`, `a.`) & IME/Recomposition Performance** *(Merged via [PR #14](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/14))*
-  - [x] Remove Compose `ParagraphStyle` double-break gap & fix cursor position when reopening saved notes
-  - [x] Support `bullet_list` (`"- "` → `•`), `numbered_list` (`"1. "` → `1. → 2.`), and `alpha_list` (`"a. "` → `a. → b.`) with Enter continuation/exit, Backspace exit, H1↔Body empty-line cursor sizing, and toolbar buttons
-  - [x] Preserve IME composition, isolate Compose recomposition scopes, and optimize `DocumentEditor` for lag-free real-device typing
 - [x] **T1.5 — [#5](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/5) `[US-14]` Android GitHub Actions CI workflow** *(Merged via [PR #7](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/7))*
-  - [x] Add `.github/workflows/ci.yml` (JDK 25, Gradle cache, `ktlint`, `testDebugUnitTest`, `lintDebug`, `assembleDebug`, APK artifact) & `.editorconfig`
 
 ### Backend API (`sip-saya-catat-api`)
 - [x] **T1.6 — [#1](https://github.com/akmalrafinursyabani/sip-saya-catat-api/issues/1) `[US-06]` Express (Port 1411), Prisma SQLite & Email/Password JWT Auth** *(Merged via [PR #5](https://github.com/akmalrafinursyabani/sip-saya-catat-api/pull/5) — built hands-on in Coach Mode)*
-  - [x] Bootstrap ESM Node.js 3-layer layout (`routes` → `controllers` → `services`), `GET /api/v1/health`, `.env.example` (`PORT=1411`)
-  - [x] Define Prisma `User` & `Note` schema + initial SQLite migration
-  - [x] Implement `POST /auth/register`, `POST /auth/login`, `GET /auth/me` with `bcrypt`, `jsonwebtoken`, and `requireAuth` middleware
 - [x] **T1.7 — [#2](https://github.com/akmalrafinursyabani/sip-saya-catat-api/issues/2) `[US-07]` Protected Notes CRUD, Zod validation & Notion-style errors** *(Merged via [PR #6](https://github.com/akmalrafinursyabani/sip-saya-catat-api/pull/6))*
-  - [x] Implement Zod v4 schemas mirroring `api-contract.yaml` + `error.middleware.js` with warm Notion-style messages
-  - [x] Implement user-scoped `GET/POST/PUT/DELETE /api/v1/notes` (with `search`, `updatedAfter`, `includeDeleted`, soft-delete `deletedAt`)
 - [x] **T1.8 — [#3](https://github.com/akmalrafinursyabani/sip-saya-catat-api/issues/3) `[US-08]` Last-Write-Wins Sync endpoint & Supertest suite** *(Merged via [PR #7](https://github.com/akmalrafinursyabani/sip-saya-catat-api/pull/7))*
-  - [x] Implement `POST /api/v1/notes/sync` (atomic LWW `updatedAt` merge + `serverUpdatedAt` delta pull + tombstones + cross-user protection)
-  - [x] Write Vitest + Supertest integration suite (`auth.test.js`, `notes.test.js`, `sync.test.js` — 17 passing tests on isolated `prisma/test.db`)
 - [x] **T1.9 — [#4](https://github.com/akmalrafinursyabani/sip-saya-catat-api/issues/4) `[US-14]` API GitHub Actions CI workflow** *(Merged via [PR #8](https://github.com/akmalrafinursyabani/sip-saya-catat-api/pull/8))*
-  - [x] Add `eslint.config.js` (ESLint 10 flat config) & `.github/workflows/ci.yml` (Node 22 LTS, `npm ci`, `npm run lint`, `npx prisma generate`, `npm test` — green in 26s)
 
 ### Sprint 1 Review & Retrospective — COMPLETE
 - [x] Verify Sprint 1 Acceptance Criteria (Android `master` & API `main` both green in CI, 0 open Sprint 1 PRs/issues) & record retrospective notes below
 
 ---
 
-## Sprint 2 — Android Cloud Sync + React.js Web Dashboard + CD & Case Study (Days 8–14) — IN PROGRESS
+## Sprint 2 — Android Cloud Sync + React.js Web Dashboard + CD & Case Study (Days 8–14) — COMPLETE
 
 **Sprint Goal:** *Android guest users can sign in with email to auto-upload and sync notes seamlessly with the React.js Web Dashboard, with automated APK release delivery and portfolio case study documentation.*
 
 - [x] **T2.1 — [android#15](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/15) `[US-09]` Android Retrofit + OkHttp JWT AuthInterceptor + Moshi DTOs & Optional "Sign in to Sync" screen** *(Merged via [PR #18](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/18))*
 - [x] **T2.2 — [android#16](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/16) `[US-10]` Android First-Login Auto-Upload, Two-Way LWW Sync Engine, Safe Sign-Out Guard & Local/Cloud Banners** *(Merged via [PR #19](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/19))*
-- [ ] **T2.3 — [web#1](https://github.com/akmalrafinursyabani/sip-saya-catat-web/issues/1) `[US-11/US-12]` React.js (Vite + Tailwind Soft Green A11y) Email Auth, reactive Sidebar Note List, EN/ID toggle & Web CI** *(Days 10–11)*
-- [ ] **T2.4 — [web#2](https://github.com/akmalrafinursyabani/sip-saya-catat-web/issues/2) `[US-13]` React.js Rich-Text Block Editor (`blockHelpers.js`, `44px` A11y toolbar) & E2E Android ↔ Web round-trip sync verification** *(Day 12)*
-- [ ] **T2.5 — [android#17](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/17) `[US-15]` Android Delete Confirmation Dialog, Compose UI regression tests & GitHub Actions `release.yml` (`v0.1.0-mvp` → downloadable APK)** *(Day 13)*
-- [ ] **T2.6 — [docs#1](https://github.com/akmalrafinursyabani/sip-saya-catat-docs/issues/1) Sprint 2 Review, Retrospective, Portfolio Demo Screenshots & Case Study READMEs** *(Day 14)*
+- [x] **T2.3 — [web#1](https://github.com/akmalrafinursyabani/sip-saya-catat-web/issues/1) `[US-11/US-12]` React.js (Vite + Tailwind Soft Green A11y) Email Auth, reactive Sidebar Note List, EN/ID toggle & Web CI** *(Merged via [PR #3](https://github.com/akmalrafinursyabani/sip-saya-catat-web/pull/3))*
+- [x] **T2.4 — [web#2](https://github.com/akmalrafinursyabani/sip-saya-catat-web/issues/2) `[US-13]` React.js Unified Rich-Text Block Editor (`blockHelpers.js`, `44px` A11y toolbar, `Ctrl+B/I/U`, `Shift+Arrow` cross-block selection, Mobile Master-Detail) & Android ↔ Web round-trip sync verification** *(Merged via [PR #4](https://github.com/akmalrafinursyabani/sip-saya-catat-web/pull/4) & [PR #5](https://github.com/akmalrafinursyabani/sip-saya-catat-web/pull/5))*
+- [x] **T2.5 — [android#17](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/17) `[US-15]` Android 2s Animated Delete Confirmation Dialog (Editor + NoteList), danger Trash icons, targeted ViewModel & Compose UI regression tests & `.github/workflows/release.yml` (`v0.1.0-mvp` → downloadable APK)** *(Merged via [PR #20](https://github.com/akmalrafinursyabani/sip-saya-catat-android/pull/20) & released as [`v0.1.0-mvp`](https://github.com/akmalrafinursyabani/sip-saya-catat-android/releases/tag/v0.1.0-mvp))*
+- [x] **T2.6 — [docs#1](https://github.com/akmalrafinursyabani/sip-saya-catat-docs/issues/1) Sprint 2 Review, Retrospective & Portfolio Case Study READMEs across all 4 repos**
+
+---
+
+## Sprint 3 — Post-MVP Backlog (Deliberately Parked to Protect MVP Scope)
+
+- [ ] **7-Day Soft-Delete Trash / Bin** (Gmail-style Trash view with 7-day auto-purge and 1-tap Restore across Android, API, and Web)
+- [ ] **Real-Time Web → Android Sync Notification** (SSE stream or lightweight lifecycle-aware foreground delta polling + 5-second `"New note synced"` Snackbar with `"See new note"` action)
+- [ ] **Visual Organization (Trello-Inspired Boards, Columns & Color Tags)**
+- [ ] **Kotlin Multiplatform (KMP) Shared Domain Module** (sharing `domain/model` & `domain/richtext` across Android and iOS/Desktop)
+- [ ] **Production Cloud Deployment** (PostgreSQL + managed Node.js API hosting + HTTPS release build flavor + release keystore signing)
 
 ---
 
@@ -102,3 +85,16 @@
   - Always use relative timestamps (`Date.now() + offset`) instead of fixed calendar dates in automated tests.
   - Add targeted regression tests for destructive UX flows (starting with the Android Delete Confirmation Dialog in `T2.5`).
   - Keep SDD `api-contract.yaml` as the exact contract when generating Android Moshi DTOs (`T2.1`) and Web API helpers (`T2.3`).
+
+### Sprint 2 Retrospective (Days 8–14) — MVP `v0.1.0-mvp` Shipped!
+- **Went well:**
+  - Achieved true **end-to-end Android ↔ Express API ↔ React Web** sync with zero schema drift (`api-contract.yaml` stayed valid throughout Sprint 2).
+  - Real-device USB phone + mobile browser testing surfaced 5 high-impact production edge cases and drove clean engineering fixes backed by regression tests:
+    1. **Moshi Null Serialization:** Moshi dropped `null` fields by default (`lastSyncedAt: null`, `deletedAt: null`), triggering `400 VALIDATION_ERROR` → fixed with `MoshiConverterFactory.create(moshi).withNullSerialization()` + wire-JSON unit test.
+    2. **Microsecond vs. Millisecond LWW Drift:** JVM `Instant.now()` produced 6-digit microseconds while Node.js ISO strings returned 3-digit milliseconds, causing synced notes to appear newer locally and linger after sign-out → fixed with `ChronoUnit.MILLIS` truncation + snapshot reconciliation + multi-account Room cleanup on sign-out.
+    3. **Keyboard Shortcut `keyup` Race on Web:** Releasing `Ctrl+B/I/U` re-read the unstyled cursor and wiped toggled typing styles → fixed by tracking actual selection movement in `selectionRef`.
+    4. **Unified Single-Surface Web Editor & Normal Block Flow:** Migrating from per-block `contentEditable` islands to one unified `contentEditable` surface enabled native `Shift+ArrowUp/Down` and mouse drag across paragraphs, and switching from `flex-col` to `block` flow fixed long pasted paragraph overlap.
+    5. **Cross-Platform Destructive Action Guard:** Shipped a 2-second left-to-right animated danger fill confirmation dialog with danger-tinted Trash icons across both Android (Home + Editor) and Web (Sidebar + Editor), protected by targeted JVM + Compose UI regression tests.
+  - Kept strict MVP scope discipline — parked nice-to-have ideas (7-Day Trash, real-time SSE/polling snackbars, Web visual redesign) cleanly into Sprint 3 instead of derailing the release.
+  - Automated CI/CD across all 3 code repos (**102 automated tests total**: 58 Android JVM + Compose UI tests, 17 API integration tests, 27 Web unit tests) plus automated tag-driven APK release delivery (`v0.1.0-mvp`).
+- **Next milestone (Sprint 3):** Tackle 7-Day Trash/Bin, real-time sync notifications, and production cloud deployment.
