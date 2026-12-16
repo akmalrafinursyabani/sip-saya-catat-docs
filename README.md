@@ -63,6 +63,9 @@ flowchart LR
 | **[designs.md](./designs.md)** | **HOW** *(Technical)* | Clean Architecture layers (`id.arafindev.sipsayacatat`), Room DAO, Moshi codegen, Express 3-layer + Prisma, React + Tailwind, and CI/CD pipelines |
 | **[tasks.md](./tasks.md)** | **NEXT** *(Live Tracker)* | Full Sprint 0–2 checklist linked to every GitHub Issue & PR, Sprint 0/1/2 Retrospectives, and Sprint 3 Post-MVP Backlog |
 | **[api-contract.yaml](./api-contract.yaml)** | **CONTRACT** *(OpenAPI)* | OpenAPI 3.0.3 spec (Port `1411`), Structured JSON Block schema (`h1–h3`, `body`, `bullet_list`, `numbered_list`, `alpha_list`, `bold`/`italic`/`underline`), JWT Auth, and LWW Sync |
+| **[qa/test-plan.md](./qa/test-plan.md)** | **QA STRATEGY** | Test Pyramid strategy, environments, high-risk regression focus, and entry/exit criteria |
+| **[qa/test-cases.md](./qa/test-cases.md)** | **TEST MATRIX** | Traceable test cases (`TC-001`–`TC-018`) covering Positive, Negative, Boundary, Security (IDOR), and Regression flows |
+| **[qa/bug-reports.md](./qa/bug-reports.md)** | **BUG TRACKER** | Real Sprint 1–2 defects (`BUG-001`–`BUG-005`) with Severity/Priority, Root Cause, and Regression Test links |
 
 ---
 
