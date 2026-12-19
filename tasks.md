@@ -1,9 +1,9 @@
 # Tasks & Sprint Tracker — Sip Saya Catat (MVP `v0.1.0-mvp`)
 
 > **Live Progress File (SDD — NEXT)**
-> **Status:** **MVP `v0.1.0-mvp` COMPLETE** (Sprint 0 + Sprint 1 + Sprint 2 shipped across all 4 repositories)
+> **Status:** **MVP `v0.1.0-mvp` SHIPPED** · **Sprint 3 (QA Automation & Product Polish) IN PROGRESS**
 > **Kanban Board:** [Sip Saya Catat GitHub Project](https://github.com/users/akmalrafinursyabani/projects/1)
-> **Companion Docs:** [requirements.md](./requirements.md) | [designs.md](./designs.md) | [api-contract.yaml](./api-contract.yaml)
+> **Companion Docs:** [requirements.md](./requirements.md) | [designs.md](./designs.md) | [api-contract.yaml](./api-contract.yaml) | [QA Test Plan](./qa/test-plan.md)
 
 ### Working Agreements
 - **Branching:** One issue (or sub-task) per branch (`feat/...`, `fix/...`, `docs/...`, `ci/...`).
@@ -60,11 +60,21 @@
 
 ---
 
-## Sprint 3 — Post-MVP Backlog (Deliberately Parked to Protect MVP Scope)
+## Sprint 3 — QA Automation & Product Polish — IN PROGRESS
+
+**Sprint Goal:** *Establish full-pyramid QA Engineering discipline (Test Plan, Test Case Matrix, Bug Reports & Playwright Web E2E POM in GitHub Actions CI) alongside Android foreground delta auto-sync & expanded Compose UI journey tests.*
+
+- [x] **T3.1 — [docs#3](https://github.com/akmalrafinursyabani/sip-saya-catat-docs/issues/3) QA Artifacts Pack: Test Plan (`qa/test-plan.md`), Test Case Matrix (`qa/test-cases.md`) & Real Bug Reports (`qa/bug-reports.md`)** *(Completed hands-on in Coach Mode)*
+- [ ] **T3.2 — [web#6](https://github.com/akmalrafinursyabani/sip-saya-catat-web/issues/6) Playwright Web E2E Automation Suite (Page Object Model, Desktop + Mobile `390×844` Viewports & CI HTML Report)** *(Coach Mode)*
+- [ ] **T3.3 — [android#21](https://github.com/akmalrafinursyabani/sip-saya-catat-android/issues/21) Android Foreground Delta Auto-Sync + 5s `"See new note"` Snackbar & Expanded Compose UI Journey Tests**
+
+---
+
+## Sprint 4+ — Post-MVP Backlog (Deliberately Parked to Keep Sprints Focused)
 
 - [ ] **7-Day Soft-Delete Trash / Bin** (Gmail-style Trash view with 7-day auto-purge and 1-tap Restore across Android, API, and Web)
-- [ ] **Real-Time Web → Android Sync Notification** (SSE stream or lightweight lifecycle-aware foreground delta polling + 5-second `"New note synced"` Snackbar with `"See new note"` action)
 - [ ] **Visual Organization (Trello-Inspired Boards, Columns & Color Tags)**
+- [ ] **Postman + Newman API Collection / Appium-Maestro Black-Box Mobile E2E** *(optional QA expansion)*
 - [ ] **Kotlin Multiplatform (KMP) Shared Domain Module** (sharing `domain/model` & `domain/richtext` across Android and iOS/Desktop)
 - [ ] **Production Cloud Deployment** (PostgreSQL + managed Node.js API hosting + HTTPS release build flavor + release keystore signing)
 
